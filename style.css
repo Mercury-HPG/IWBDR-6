@@ -422,6 +422,9 @@ ul { padding-left: 20px; }
   margin-bottom: 6px;
 }
 
+.card mark { background: #fff1a8; color: inherit; padding: 2px 6px; border-radius: 4px; }
+.note-small { color: var(--muted); font-size: .8rem; }
+
 /* Workshop program table on Home */
 .tz-pick { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tz-pick label { font-weight: 600; }

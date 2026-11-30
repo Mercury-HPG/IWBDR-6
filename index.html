@@ -64,7 +64,7 @@
   <div class="echo-art" id="echoArt" aria-hidden="true">
 
     <!-- Home: concentric echo ripples -->
-    <div class="layer active" data-tab="home">
+    <div class="layer" data-tab="home">
       <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="g-home" cx="92%" cy="12%" r="55%">
@@ -171,7 +171,7 @@
     </div>
 
     <!-- Program: quiet halo + TBD dots -->
-    <div class="layer" data-tab="program">
+    <div class="layer active" data-tab="program">
       <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="g-inv" cx="50%" cy="42%" r="45%">
@@ -342,8 +342,8 @@
        ============================================================ -->
   <nav class="nav">
     <div class="container">
-      <button class="tab active" data-tab="home">Home</button>
-      <button class="tab" data-tab="program">Program</button>
+      <button class="tab" data-tab="home">Home</button>
+      <button class="tab active" data-tab="program">Program</button>
       <button class="tab" data-tab="cfp">Call for Papers</button>
       <button class="tab" data-tab="organization">Organization</button>
       <button class="tab" data-tab="past">Past Events</button>
@@ -359,7 +359,7 @@
        ============================================================ -->
   <main class="container">
 
-    <section class="tab-pane active" data-tab="home">
+    <section class="tab-pane" data-tab="home">
       <div class="card">
         <h2>About the Workshop</h2>
         <p>Modern applications span high-performance computing (HPC), cloud, edge, and Internet-of-Things (IoT)
@@ -535,19 +535,22 @@
       </div>
     </section>
 
-    <section class="tab-pane" data-tab="program">
+    <section class="tab-pane active" data-tab="program">
       <div class="card" id="schedule">
         <h2>Workshop Program</h2>
-        <p><b id="prog-when">Monday, December 14, 2026, 1:30–5:30 PM Mountain Standard Time (UTC−07:00)</b><br>
-          Camelback A, Sheraton Phoenix Downtown, 340 N. 3rd Street, Phoenix, AZ (hybrid)</p>
-        <p>The program below is tentative: the conference timetable is still a draft, and the session order and talk
-          slots will be updated once the accepted papers are scheduled.</p>
+        <ul>
+          <li><b>Date and time:</b> <span id="prog-when">Monday, December 14, 2026, 1:30–5:30 PM Mountain Standard Time (UTC−07:00)</span></li>
+          <li><b>Location:</b> <b>Room Camelback A</b>, Sheraton Phoenix Downtown (340 N. 3rd Street, Phoenix, AZ).
+            <small class="note-small">The room is a draft allocation and may change.</small></li>
+          <li><b>Format:</b> on-site/online hybrid</li>
+        </ul>
+        <p><mark>The program schedule is to be updated.</mark></p>
         <p class="tz-pick"><label for="tz">Time zone</label>
           <input id="tz" type="search" list="tz-list" autocomplete="off" spellcheck="false" placeholder="City, time zone or offset (e.g. Tokyo, UTC+8)">
           <datalist id="tz-list"></datalist>
           <button type="button" id="tz-reset">Reset to conference local (MST)</button>
           <span id="tz-hint" role="status"></span></p>
-        <table class="program" aria-label="IWBDR-6 tentative program">
+        <table class="program" aria-label="IWBDR-6 draft program">
           <thead><tr><th scope="col" id="prog-th">Time (Mountain Standard Time)</th><th scope="col">Session</th><th scope="col">Details</th></tr></thead>
           <tbody>
             <tr data-start="2026-12-14T13:30:00-07:00" data-end="2026-12-14T13:40:00-07:00"><td class="t">1:30–1:40 PM</td><td>Opening remarks</td><td></td></tr>
@@ -809,7 +812,7 @@
           if (location.hash !== h) history.pushState(null, '', h);
         });
       });
-      window.addEventListener('popstate', function () { setTab(tabOfHash() || 'home'); });
+      window.addEventListener('popstate', function () { setTab(tabOfHash() || 'program'); });
       window.addEventListener('hashchange', function () { var id = tabOfHash(); if (id) setTab(id); });
       // Expose so the Tweaks panel can jump to the Chicago tab on edit.
       window.__echoSetTab = setTab;
@@ -817,8 +820,9 @@
       // Restore the last-viewed tab so state (incl. the Chicago white footer)
       // survives a refresh — not only on click.
       try {
-        var savedTab = tabOfHash() || localStorage.getItem('echoTab');
-        if (savedTab && THEMES[savedTab]) { setTab(savedTab); }
+        var savedTab = tabOfHash() || 'program';
+        if (!location.hash) history.replaceState(null, '', location.pathname + location.search + '#program');
+        if (THEMES[savedTab]) { setTab(savedTab); }
       } catch (e) { }
 
       // Set the Safari toolbar tint for the initially-active tab on first load
