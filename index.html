@@ -49,6 +49,8 @@
       .hero h1 { margin-bottom: 0; }
       .hero .banner-credit { bottom: 22px; }
     }
+    .dates-wrap li.past { color: #999; }
+    .mc-dot.past { background: #b5b5ba; }
     .mc-dot { display: inline-block; width: 19px; height: 19px; line-height: 19px; border-radius: 50%; background: var(--echo-theme); color: #fff; font-weight: 700; cursor: default; }
 
   </style>
@@ -62,7 +64,7 @@
   <div class="echo-art" id="echoArt" aria-hidden="true">
 
     <!-- Home: concentric echo ripples -->
-    <div class="layer active" data-tab="home">
+    <div class="layer" data-tab="home">
       <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="g-home" cx="92%" cy="12%" r="55%">
@@ -168,8 +170,8 @@
       </svg>
     </div>
 
-    <!-- Invited Talk: quiet halo + TBD dots -->
-    <div class="layer" data-tab="invited">
+    <!-- Program: quiet halo + TBD dots -->
+    <div class="layer active" data-tab="program">
       <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="g-inv" cx="50%" cy="42%" r="45%">
@@ -340,10 +342,10 @@
        ============================================================ -->
   <nav class="nav">
     <div class="container">
-      <button class="tab active" data-tab="home">Home</button>
+      <button class="tab" data-tab="home">Home</button>
+      <button class="tab active" data-tab="program">Program</button>
       <button class="tab" data-tab="cfp">Call for Papers</button>
       <button class="tab" data-tab="organization">Organization</button>
-      <button class="tab" data-tab="invited">Invited Talk</button>
       <button class="tab" data-tab="past">Past Events</button>
       <button class="tab" data-tab="chicago" data-hash="phoenix">Phoenix</button>
       <a class="cta"
@@ -357,7 +359,7 @@
        ============================================================ -->
   <main class="container">
 
-    <section class="tab-pane active" data-tab="home">
+    <section class="tab-pane" data-tab="home">
       <div class="card">
         <h2>About the Workshop</h2>
         <p>Modern applications span high-performance computing (HPC), cloud, edge, and Internet-of-Things (IoT)
@@ -391,19 +393,19 @@
         <h2>Important Dates</h2>
         <div class="dates-wrap">
           <ul>
-            <li>Full paper submission deadline: <b><del style="color:#c9171e; text-decoration-style: double;">October 30, 2026</del> November 6, 2026, 11:59 PM (AOE)</b> (Friday; extended)</li>
-            <li>Author notification: <b><del style="color:#c9171e; text-decoration-style: double;">November 13, 2026</del> November 17, 2026 (Tuesday)</b></li>
-            <li>Camera-ready deadline: <b>November 23, 2026 (Monday)</b></li>
-            <li>IWBDR-6 workshop: December 14–17, 2026 (the specific date is to be announced)</li>
+            <li class="past">Full paper submission deadline: <b><del style="color:#c9171e; text-decoration-style: double;">October 30, 2026</del> November 6, 2026, 11:59 PM (AOE)</b> (Friday; extended)</li>
+            <li class="past">Author notification: <b><del style="color:#c9171e; text-decoration-style: double;">November 13, 2026</del> November 17, 2026 (Tuesday)</b></li>
+            <li class="past">Camera-ready deadline: <b><del style="color:#c9171e; text-decoration-style: double;">November 23, 2026 (Monday)</del> November 26, 2026 (Thursday)</b></li>
+            <li>IWBDR-6 workshop: <b>Monday, December 14, 2026, 1:30–5:30 PM MST</b> (hybrid; Camelback A, Sheraton Phoenix Downtown)</li>
           </ul>
-          <table class="mini-cal" aria-label="November 2026 calendar; deadlines marked in red">
+          <table class="mini-cal" aria-label="November 2026 calendar; deadlines marked">
             <caption>November</caption>
             <thead><tr><th scope="col">S</th><th scope="col">M</th><th scope="col">T</th><th scope="col">W</th><th scope="col">T</th><th scope="col">F</th><th scope="col">S</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td><span class="mc-dot" title="Submission deadline">6</span></td><td>7</td></tr>
+              <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td><span class="mc-dot past" title="Submission deadline">6</span></td><td>7</td></tr>
               <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
-              <tr><td>15</td><td>16</td><td><span class="mc-dot" title="Author notification">17</span></td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
-              <tr><td>22</td><td><span class="mc-dot" title="Camera-ready">23</span></td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+              <tr><td>15</td><td>16</td><td><span class="mc-dot past" title="Author notification">17</span></td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+              <tr><td>22</td><td>23</td><td>24</td><td>25</td><td><span class="mc-dot past" title="Camera-ready">26</span></td><td>27</td><td>28</td></tr>
               <tr><td>29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
             </tbody>
           </table>
@@ -441,19 +443,19 @@
         <h3>Important Dates</h3>
         <div class="dates-wrap">
           <ul>
-            <li>Full paper submission deadline: <b><del style="color:#c9171e; text-decoration-style: double;">October 30, 2026</del> November 6, 2026, 11:59 PM (AOE)</b> (Friday; extended)</li>
-            <li>Author notification: <b><del style="color:#c9171e; text-decoration-style: double;">November 13, 2026</del> November 17, 2026 (Tuesday)</b></li>
-            <li>Camera-ready deadline: <b>November 23, 2026 (Monday)</b></li>
-            <li>IWBDR-6 workshop: December 14–17, 2026 (the specific date is to be announced)</li>
+            <li class="past">Full paper submission deadline: <b><del style="color:#c9171e; text-decoration-style: double;">October 30, 2026</del> November 6, 2026, 11:59 PM (AOE)</b> (Friday; extended)</li>
+            <li class="past">Author notification: <b><del style="color:#c9171e; text-decoration-style: double;">November 13, 2026</del> November 17, 2026 (Tuesday)</b></li>
+            <li class="past">Camera-ready deadline: <b><del style="color:#c9171e; text-decoration-style: double;">November 23, 2026 (Monday)</del> November 26, 2026 (Thursday)</b></li>
+            <li>IWBDR-6 workshop: <b>Monday, December 14, 2026, 1:30–5:30 PM MST</b> (hybrid; Camelback A, Sheraton Phoenix Downtown)</li>
           </ul>
-          <table class="mini-cal" aria-label="November 2026 calendar; deadlines marked in red">
+          <table class="mini-cal" aria-label="November 2026 calendar; deadlines marked">
             <caption>November</caption>
             <thead><tr><th scope="col">S</th><th scope="col">M</th><th scope="col">T</th><th scope="col">W</th><th scope="col">T</th><th scope="col">F</th><th scope="col">S</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td><span class="mc-dot" title="Submission deadline">6</span></td><td>7</td></tr>
+              <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td><span class="mc-dot past" title="Submission deadline">6</span></td><td>7</td></tr>
               <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
-              <tr><td>15</td><td>16</td><td><span class="mc-dot" title="Author notification">17</span></td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
-              <tr><td>22</td><td><span class="mc-dot" title="Camera-ready">23</span></td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+              <tr><td>15</td><td>16</td><td><span class="mc-dot past" title="Author notification">17</span></td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+              <tr><td>22</td><td>23</td><td>24</td><td>25</td><td><span class="mc-dot past" title="Camera-ready">26</span></td><td>27</td><td>28</td></tr>
               <tr><td>29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
             </tbody>
           </table>
@@ -533,16 +535,50 @@
       </div>
     </section>
 
-    <section class="tab-pane" data-tab="invited">
+    <section class="tab-pane active" data-tab="program">
+      <div class="card" id="schedule">
+        <h2>Workshop Program</h2>
+        <ul>
+          <li><b>Date and time:</b> <span id="prog-when">Monday, December 14, 2026, 1:30–5:30 PM Mountain Standard Time (UTC−07:00)</span></li>
+          <li><b>Location:</b> <b>Room Camelback A</b>, Sheraton Phoenix Downtown (340 N. 3rd Street, Phoenix, AZ).
+            <small class="note-small">The room is a draft allocation and may change.</small></li>
+          <li><b>Format:</b> on-site/online hybrid</li>
+        </ul>
+        <p><mark>The program schedule is to be updated.</mark></p>
+        <p class="tz-pick"><label for="tz">Time zone</label>
+          <input id="tz" type="search" list="tz-list" autocomplete="off" spellcheck="false" placeholder="City, time zone or offset (e.g. Tokyo, UTC+8)">
+          <datalist id="tz-list"></datalist>
+          <button type="button" id="tz-reset">Reset to conference local (MST)</button>
+          <span id="tz-hint" role="status"></span></p>
+        <table class="program" aria-label="IWBDR-6 draft program">
+          <thead><tr><th scope="col" id="prog-th">Time (Mountain Standard Time)</th><th scope="col" colspan="2">Session</th></tr></thead>
+          <tbody>
+            <tr data-start="2026-12-14T13:30:00-07:00" data-end="2026-12-14T13:40:00-07:00"><td class="t">1:30–1:40 PM</td><td colspan="2"><b>Opening remarks</b></td></tr>
+            <tr data-start="2026-12-14T13:40:00-07:00" data-end="2026-12-14T14:40:00-07:00"><td class="t">1:40–2:40 PM</td><td>Keynote</td><td><span class="pt">Error-Bounded Lossy Compression with SZ for Scientific Data and AI Workloads</span><br>Dr. Sheng Di, Computer Scientist, Argonne National Laboratory</td></tr>
+            <tr data-start="2026-12-14T14:40:00-07:00" data-end="2026-12-14T15:00:00-07:00"><td class="t">2:40–3:00 PM</td><td class="ps">Paper&nbsp;1:<br>Short</td><td><span class="pt">Codec-Agnostic Exact Conservation in Lossy Scientific Data Compression</span><div class="pline"><span class="pa">Author(s): Alika Parks and Martin Burtscher</span><span class="pf">Multi-institution, United States (Independent, Texas)</span></div>
+              <details><summary>Abstract</summary><p>Many lossy data compressors guarantee a point-wise error bound but not the conservation of integrated physical invariants like total mass, energy, or momentum. Downstream analysis that relies on such invariants is, therefore, impacted by the reconstruction drift, which tends to grow with the compression ratio. We present a codec-agnostic, closed-form correction layer that restores user-selected integral invariants exactly without modifying the codec or its point-wise error-bound guarantee. For mass and energy, the correction is a decoupled affine map (an offset that fixes the mean and a scaling factor about the mean that fixes the variance), which is exact and always well posed. On three single-precision SDRBench datasets (CESM, ISABEL, and NYX), our approach reduces mass and energy drift from as much as 3x10^-3 to below 10^-7 at compression ratios above 1000x with the codec's point-wise bound preserved. The only cost is 2 stored scalars per field and a small tightening of the error bound, resulting in a 3-15% decrease in compression ratio for SZ3 and PFPL and usually none for ZFP and SLEEK. When using our layer with SLEEK to conserve mass and energy, the compression throughput is about 350 GB/s and the decompression throughput about 190 GB/s on an RTX 4090 GPU.</p></details></td></tr>
+            <tr data-start="2026-12-14T15:00:00-07:00" data-end="2026-12-14T15:20:00-07:00"><td class="t">3:00–3:20 PM</td><td class="ps">Paper&nbsp;2:<br>Regular</td><td><span class="pt">EdgeMemo: A Lightweight Goal-Driven Agent for Sensor History Retention</span><div class="pline"><span class="pa">Author(s): Ruimin Guan and Yihan Xu</span><span class="pf">Portland State University, United States</span></div>
+              <details><summary>Abstract</summary><p>Edge devices retain sensor histories under tight memory limits, while applications assign different priorities and accuracy targets to their streams. We present EdgeMemo, a lightweight goal-driven agent that observes reconstruction error, adjusts stream retention costs, and executes those decisions through a byte-aware history store. Its bounded feedback state uses 16 historical probes per stream; a capacity guard separates forced reclamation from discretionary feedback. A no-heap C core, C++ facade, and Python binding share the same decision logic and checkpoint state. In 24 paired synthetic validation conditions, feedback reduces mean target-excess error by 4.57% against a goal-aware no-feedback control, with six wins, seventeen ties, and one regression. Eighteen PAMAP2 replays meet the selected targets for all three policies. Separate backend experiments isolate early sealing and compare retained-history quality with streaming approximation controls. Cortex-M4 and ESP32-C3 emulators exercise goal changes, contraction, and recovery. The results establish a compact executable agent and characterize where its feedback provides benefit.</p></details></td></tr>
+            <tr data-start="2026-12-14T15:20:00-07:00" data-end="2026-12-14T15:40:00-07:00"><td class="t">3:20–3:40 PM</td><td class="ps">Paper&nbsp;3:<br>Short</td><td><span class="pt">A Unified Experimental Comparative Evaluation of Vector-based Quantization Methods for Large Language Models</span><div class="pline"><span class="pa">Author(s): Kun Qian and Yu Zhuang</span><span class="pf">Texas Tech University, United States</span></div>
+              <details><summary>Abstract</summary><p>Low-bit weight quantization has become an important technique for reducing the storage and memory requirements of large language models (LLMs) while preserving model quality. Among existing approaches, vector-based quantization offers greater representational flexibility and improved model quality preservation at low bit widths. However, each of the existing methods was evaluated comparatively with earlier-published methods under an experimental setting that was not always the same as the settings under which other methods were evaluated, limiting a systematic understanding of their relative performance. In this paper, we present an evaluation of representative state-of-the-art vector-based weight quantization methods under the same experimental setting. In addition to using the same computing system, with the standardization of model checkpoints, target bit widths, testing datasets, and perplexity evaluation protocols, we establish a consistent basis for assessing their performance. The results highlight key performance differences among vector-based quantization methods and reveal their relative strengths and limitations at low bit widths.</p></details></td></tr>
+            <tr data-start="2026-12-14T15:40:00-07:00" data-end="2026-12-14T16:00:00-07:00"><td class="t">3:40–4:00 PM</td><td class="ps">Paper&nbsp;4:<br>Regular</td><td><span class="pt">Certified Rescore Windows From Error-Bounded 8-Bit Quantization for Exact Embedding Search on a GPU</span><div class="pline"><span class="pa">Author(s): Tiran Dagan, William Eiers, and Xiaodong Yu</span><span class="pf">Stevens Institute of Technology, United States</span></div>
+              <details><summary>Abstract</summary><p>Graph indexes trade exactness for speed in retrieval-augmented generation (RAG). We built an exact query for a graphics processing unit (GPU) on error-bounded data reduction: eight-bit quantization cuts the bytes scanned fourfold and bounds each coarse score's error deterministically, so the rows rescored exactly provably contain the true top ten. On one million real text embeddings, with the codes in GPU memory, the query returned the exact top ten for 1,000 of 1,000 queries in a median of 1.47 ms, 14 times faster than an exact 8-bit scan on 16 CPU threads. A FAISS hierarchical navigable small world (HNSW) graph at pgvector's defaults, timed on one CPU core, got at least 20.3% of the queries wrong at every setting faster than ours, and its most accurate setting still missed on 1.8% at 16.4 times our time. Re-ranking cannot recover neighbors an index never visits, so a graph index cannot guarantee the exact top ten. The takeaway for RAG is that, with 8-bit codes on a GPU, its retrieval step can return the exact top ten for every query, with no misses, faster than the index can approach that accuracy.</p></details></td></tr>
+            <tr data-start="2026-12-14T16:00:00-07:00" data-end="2026-12-14T16:20:00-07:00"><td class="t">4:00–4:20 PM</td><td class="ps">Paper&nbsp;5:<br>Regular</td><td><span class="pt">Characterizing Impact of Data Corruption on SZ3 Compressed Files: A Field-Level Study and Insights</span><div class="pline"><span class="pa">Author(s): Milan Shrestha, Jiannan Tian, and Daoce Wang</span><span class="pf">Multi-institution, United States (Nebraska, Michigan)</span></div>
+              <details><summary>Abstract</summary><p>Error-bounded lossy compressors such as SZ3 guarantee bounded reconstruction error only if the compressed file is read back intact. This paper presents a systematic characterization of how SZ3 responds to corruption of its compressed files. We inject bit flips into every field of SZ3 files, from the header and configuration section down to the block-level fields of the Zstandard (zstd) payload, decompress each file with an unmodified SZ3, and analyze the outcomes field by field on the NYX cosmology dataset. Our characterization yields three insights. First, SZ3 validates only a handful of fields and ignores zstd's error reports, so whether a fault is caught is largely accidental. Second, silent corruption concentrates in the payload data and a few size fields, and its extent is set by the part of SZ3's internal data that a fault damages first. Third, the most damaging faults are not the hardest to detect: bitstream faults can corrupt 76 percent of the values but are revealed by simple domain checks, whereas faults in the unpredictable values and the uncompressed size cause errors thousands of times the bound that escape both the peak signal-to-noise ratio and such checks. These parts occupy about 0.06 percent of the data, making them the most valuable to protect, and we show that lightweight checks would detect most faults.</p></details></td></tr>
+            <tr data-start="2026-12-14T16:20:00-07:00" data-end="2026-12-14T16:40:00-07:00"><td class="t">4:20–4:40 PM</td><td class="ps">Paper&nbsp;6:<br>Regular</td><td><span class="pt">Accuracy-Performance Tradeoffs of Reduced-Precision Direct N-Body Kernels on CPUs and GPUs</span><div class="pline"><span class="pa">Author(s): Tenicka Norwood, Michael Flanders, and Naw Safrin Sattar</span><span class="pf">Meharry Medical College, United States</span></div>
+              <details><summary>Abstract</summary><p>Direct-summation gravitational N-body kernels provide explicit pairwise forces but incur quadratic work and long reductions that amplify low-precision rounding. Prior mixed-precision studies do not isolate how operand format, accumulator width, and reduction topology jointly determine force accuracy and native CPU/GPU performance. We address this gap with AVX-512 and H100 FP16/BF16 kernels, paired GPU paths, and controlled rounding and selective-precision studies against native FP64. Across both architectures, reduced precision raises throughput, but its accuracy cost depends on accumulation structure and effective partial-sum length rather than format alone. On H100, paired FP16 with FP32 accumulation delivers 2.28× FP64 throughput at approximately 2 × 10−3 relative force error; native FP32 is the only reduced-precision H100 path that meets our literature-anchored global-L2 force screen. Reduced-precision particle kernels should therefore be reported as complete arithmetic mappings that connect operands, accumulators, reduction topology, performance, board energy, and error.</p></details></td></tr>
+            <tr data-start="2026-12-14T16:40:00-07:00" data-end="2026-12-14T17:00:00-07:00"><td class="t">4:40–5:00 PM</td><td class="ps">Paper&nbsp;7:<br>Regular</td><td><span class="pt">What to Retain in Learned Routing: Representation, Consumer Precision, and GPU Execution</span><div class="pline"><span class="pa">Author(s): Lin Chou and Sheng-Min Chiu</span><span class="pf">National Sun Yat-sen University, Taiwan</span></div>
+              <details><summary>Abstract</summary><p>Learned routing lets neural operators exchange information across million-point geometries through a few latent slices. Each layer uses one routing distribution twice, to aggregate points into slice tokens and to deslice them back, and keeping it between uses can dominate memory. Prior work reduces this state with tiling, caching, and projected features, but its speedups couple the retained object, cache coverage, and kernels, and leave the precision each use tolerates uncharacterized. We study these effects with controlled comparisons on fixed trained checkpoints, matching engineering and memory budgets across complete paths and quantizing one use at a time. For Transolver-3 on car aerodynamics, the FlashSlice-based projected path cut complete-forward latency by 72.69% and 78.54% relative to the Direct FP8 path under 8 and 4 GiB caps on an RTX 5080, although their routing implementations also differ. Separately, an identical-value H100 control showed that one-byte storage reduced latency mainly by keeping more points cached. With the tested UINT8 codec, quantizing aggregation raised physical target error more than quantizing deslice on volume aerodynamics and in every checkpoint of a structural drop test, with widely varying size. A first-order analysis suggests a possible mechanism, as aggregation perturbations reach shared slice tokens while deslice perturbations act pointwise within a layer. This target-error ordering reversed on surface pressure, and worst-unit field-error increases far exceeded averages. Retained state should therefore be judged by its cache coverage and complete-path cost, and routing precision validated per task, metric, and field rather than by consumer alone.</p></details></td></tr>
+            <tr data-start="2026-12-14T17:00:00-07:00" data-end="2026-12-14T17:20:00-07:00"><td class="t">5:00–5:20 PM</td><td class="ps">Paper&nbsp;8:<br>Regular</td><td><span class="pt">SkipZFP: Metadata-guided Block-level Query Processing for Cloud-native Scientific Arrays</span><div class="pline"><span class="pa">Author(s): Kai-Hsiang Hung and Yun-Chih Chen</span><span class="pf">National Tsing Hua University, Taiwan</span></div>
+              <details><summary>Abstract</summary><p>Scientific array datasets are increasingly stored in cloud-native formats on object storage systems. Chunk-based compression reduces storage costs, but chunk-level retrieval and decompression make sparse and selective queries inefficient. We present SkipZFP, a prototype Zarr v3 codec for block-level access and metadata-guided queries over compressed scientific arrays. SkipZFP uses fixed-rate ZFP compression for block-level access: every block has the same compressed size, so its byte offset can be computed directly from its index without a separate offset index. Compact per-block minimum and maximum metadata, widened by the measured reconstruction error, identify blocks that can be skipped, counted without reading their payloads, or decoded to evaluate a query. For counts, only the ambiguous blocks need to be decoded. SkipZFP fetches these blocks through coalesced byte-range reads, which may also include intervening bytes. Its vectorized decoder produces output bit-identical to libzfp and achieves 3.5-3.7x libzfp's single-core decode-and-count throughput. We evaluate SkipZFP on Google Cloud Storage using ten years of ERA5 temperature and wind-speed data, ten years of CMIP6 precipitation data, and a Basilisk turbulence simulation. For threshold-count queries with 1-50% selectivity, SkipZFP runs 1.20-2.15x faster than the fastest zone-map or sharded baseline that achieves at least the same counting accuracy, mainly because of block pruning and coalesced reads. Count errors remain below 0.01% on ERA5 and turbulence data and reach 3.4% on precipitation, where many values lie close to the threshold. These results show that fixed-rate compression and lightweight metadata support efficient, fine-grained queries over cloud-native scientific arrays.</p></details></td></tr>
+            <tr data-start="2026-12-14T17:20:00-07:00" data-end="2026-12-14T17:30:00-07:00"><td class="t">5:20–5:30 PM</td><td colspan="2"><b>Closing remarks</b></td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="card">
         <h2>Invited Keynote</h2>
-        <div class="tbd-block">
-          <div class="big">To be determined</div>
-          <p>It is an IWBDR convention to invite a distinguished keynote speaker at every edition, drawn from national
-            laboratories, leading research universities, and industry. For IWBDR-6 we will invite one distinguished
-            keynote speaker; the invitee is to be determined and will be confirmed ahead of the workshop. Check back
-            closer to <b>Dec. 14–17, 2026</b>.</p>
-        </div>
+        <p><b>Dr. Sheng Di</b>, Computer Scientist, Argonne National Laboratory<br>
+          1:40–2:40 PM Mountain Standard Time, Monday, December 14, 2026. Title: <b>Error-Bounded Lossy Compression with SZ for Scientific Data and AI Workloads</b>. Abstract to be announced.</p>
         <p>Past editions have featured keynote speakers including Dr. Bill Spotz (DOE/ASCR), Dr. Franck Cappello
           (Argonne National Laboratory), Dr. Feng Zhang (Renmin University), Dr. Benben Liu (LSCM), and Dr. Zhuoran Ji
           (Shandong University).</p>
@@ -696,7 +732,7 @@
         home: '#c9171e',
         cfp: '#009a00',
         organization: '#2b66d3',
-        invited: '#1a1a1a',
+        program: '#1a1a1a',
         past: '#7a5195',
         chicago: '#8b1e3f'
       };
@@ -769,6 +805,7 @@
       }
       function tabOfHash() {
         var h = location.hash.slice(1).toLowerCase();
+        if (h === 'invited') h = 'program';
         for (var i = 0; i < tabs.length; i++) {
           if (hashOf(tabs[i].dataset.tab) === h) return tabs[i].dataset.tab;
         }
@@ -782,7 +819,7 @@
           if (location.hash !== h) history.pushState(null, '', h);
         });
       });
-      window.addEventListener('popstate', function () { setTab(tabOfHash() || 'home'); });
+      window.addEventListener('popstate', function () { setTab(tabOfHash() || 'program'); });
       window.addEventListener('hashchange', function () { var id = tabOfHash(); if (id) setTab(id); });
       // Expose so the Tweaks panel can jump to the Chicago tab on edit.
       window.__echoSetTab = setTab;
@@ -790,8 +827,9 @@
       // Restore the last-viewed tab so state (incl. the Chicago white footer)
       // survives a refresh — not only on click.
       try {
-        var savedTab = tabOfHash() || localStorage.getItem('echoTab');
-        if (savedTab && THEMES[savedTab]) { setTab(savedTab); }
+        var savedTab = tabOfHash() || 'program';
+        if (!location.hash) history.replaceState(null, '', location.pathname + location.search + '#program');
+        if (THEMES[savedTab]) { setTab(savedTab); }
       } catch (e) { }
 
       // Set the Safari toolbar tint for the initially-active tab on first load
@@ -1025,6 +1063,112 @@
     })();
   </script>
 
+
+  <script>
+  (function () {
+    var DEFAULT = 'America/Phoenix';
+    var input = document.getElementById('tz'), dl = document.getElementById('tz-list'), hint = document.getElementById('tz-hint');
+    var reset = document.getElementById('tz-reset'), rows = document.querySelectorAll('.program tbody tr');
+    var when = document.getElementById('prog-when'), th = document.getElementById('prog-th');
+    if (!input || !rows.length) return;
+    var first = new Date(rows[0].dataset.start), last = new Date(rows[rows.length - 1].dataset.end);
+    function isOff(tz) { return tz.indexOf('off:') === 0; }
+    function offLabel(min) {
+      var a = Math.abs(min);
+      return 'UTC' + (min < 0 ? '−' : '+') + String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0');
+    }
+    function part(d, tz, opt) {
+      if (isOff(tz)) {
+        d = new Date(d.getTime() + Number(tz.slice(4)) * 60000);
+        opt = Object.assign({}, opt); delete opt.timeZoneName; tz = 'UTC';
+      }
+      return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: tz }, opt)).format(d);
+    }
+    function longName(tz) {
+      return isOff(tz) ? offLabel(Number(tz.slice(4))) : part(first, tz, { timeZoneName: 'long' }).split(', ').pop();
+    }
+    function utcOffset(tz) {
+      if (isOff(tz)) return offLabel(Number(tz.slice(4)));
+      var o = part(first, tz, { timeZoneName: 'longOffset' }).split(', ').pop().replace('GMT', 'UTC').replace('-', '−');
+      return o === 'UTC' ? 'UTC+00:00' : o;
+    }
+    function labelOf(tz) {
+      if (tz === DEFAULT) return 'Phoenix, Arizona · Mountain Standard Time (UTC−07:00)';
+      if (isOff(tz)) return offLabel(Number(tz.slice(4))) + ' (custom offset)';
+      return tz.split('/').pop().replace(/_/g, ' ') + ' · ' + longName(tz) + ' (' + utcOffset(tz) + ')';
+    }
+    function parseTz(q) {
+      if (!q) return null;
+      q = q.replace(/^\s/, '+').trim();
+      var m = /^(?:utc|gmt)?\s*([+\-−])\s*(\d{1,2})(?::?(\d{2}))?$/i.exec(q);
+      if (m) {
+        var min = Number(m[2]) * 60 + Number(m[3] || 0);
+        if (m[1] !== '+') min = -min;
+        return min >= -720 && min <= 840 ? 'off:' + min : null;
+      }
+      if (/^(utc|gmt)$/i.test(q)) return 'UTC';
+      try { new Intl.DateTimeFormat('en-US', { timeZone: q }); return q; } catch (e) { return null; }
+    }
+    var ids = [];
+    try { ids = Intl.supportedValuesOf('timeZone'); } catch (e) {}
+    if (!ids.length) ids = ['America/Phoenix', 'America/Los_Angeles', 'America/Denver', 'America/Chicago', 'America/New_York', 'Europe/London', 'Europe/Paris', 'Asia/Kolkata', 'Asia/Shanghai', 'Asia/Tokyo', 'Australia/Sydney'];
+    if (ids.indexOf('UTC') < 0) ids.push('UTC');
+    var byLabel = {}, labels = [];
+    ids.forEach(function (id) { var l = labelOf(id); byLabel[l] = id; labels.push(l); });
+    var local = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (local && ids.indexOf(local) < 0) { var ll = labelOf(local); byLabel[ll] = local; labels.push(ll); }
+    labels.forEach(function (l) { var o = document.createElement('option'); o.value = l; dl.appendChild(o); });
+    function day(d, tz) { return part(d, tz, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+    function clock(d, tz) { return part(d, tz, { hour: 'numeric', minute: '2-digit' }).replace(/\s?(AM|PM)$/, ' $1'); }
+    function range(a, b, tz) {
+      var x = clock(a, tz), y = clock(b, tz);
+      return x.slice(-2) === y.slice(-2) ? x.slice(0, -3) + '–' + y : x + '–' + y;
+    }
+    var cur = DEFAULT;
+    function render() {
+      var tz = cur, hday = day(first, tz);
+      rows.forEach(function (r) {
+        var a = new Date(r.dataset.start), b = new Date(r.dataset.end), t = range(a, b, tz);
+        if (day(a, tz) !== hday) t = day(a, tz).split(',').slice(1, 2).join('').trim() + ', ' + t;
+        r.firstElementChild.textContent = t;
+      });
+      when.textContent = hday + ', ' + range(first, last, tz) + ' ' + longName(tz) + (isOff(tz) ? '' : ' (' + utcOffset(tz) + ')');
+      th.textContent = 'Time (' + longName(tz) + ')';
+    }
+    function syncUrl() {
+      try {
+        var u = new URL(location.href);
+        if (cur === DEFAULT) u.searchParams.delete('tz');
+        else u.searchParams.set('tz', isOff(cur) ? offLabel(Number(cur.slice(4))).replace('−', '-') : cur);
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      } catch (e) {}
+    }
+    function choose(tz, quiet) {
+      cur = tz; input.value = labelOf(tz); hint.textContent = ''; render();
+      if (!quiet) syncUrl();
+    }
+    function lookup(v) {
+      v = v.trim();
+      if (!v) return null;
+      if (byLabel[v]) return byLabel[v];
+      var p = parseTz(v);
+      if (p) return p;
+      var q = v.toLowerCase().replace(/_/g, ' '), hit = null;
+      for (var i = 0; i < labels.length; i++) { if (labels[i].toLowerCase().indexOf(q) >= 0) { hit = labels[i]; break; } }
+      return hit ? byLabel[hit] : null;
+    }
+    input.addEventListener('focus', function () { input.select(); });
+    input.addEventListener('change', function () {
+      var tz = lookup(input.value);
+      if (tz) choose(tz);
+      else { input.value = labelOf(cur); hint.textContent = 'Not found. Try a city, a time zone name, or an offset such as UTC+8.'; }
+    });
+    reset.addEventListener('click', function () { choose(DEFAULT); });
+    var want = null;
+    try { var sp = new URLSearchParams(location.search); want = parseTz(sp.get('tz') || sp.get('offset')); } catch (e) {}
+    choose(want || DEFAULT, true);
+  })();
+  </script>
 </body>
 
 </html>
