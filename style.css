@@ -89,7 +89,7 @@ a { color: inherit; }
 .echo-art .layer[data-tab="home"]         > svg { animation: echoDriftHome  85s infinite alternate cubic-bezier(.45,.05,.55,.95); }
 .echo-art .layer[data-tab="cfp"]          > svg { animation: echoDriftCFP  110s infinite alternate cubic-bezier(.45,.05,.55,.95); }
 .echo-art .layer[data-tab="organization"] > svg { animation: echoDriftOrg  130s infinite alternate cubic-bezier(.45,.05,.55,.95); }
-.echo-art .layer[data-tab="invited"]      > svg { animation: echoDriftInv  140s infinite alternate cubic-bezier(.45,.05,.55,.95); }
+.echo-art .layer[data-tab="program"]      > svg { animation: echoDriftInv  140s infinite alternate cubic-bezier(.45,.05,.55,.95); }
 .echo-art .layer[data-tab="chicago"]      > svg { animation: echoDriftChi  100s infinite alternate cubic-bezier(.45,.05,.55,.95); }
 
 /* Pause drift on hidden layers — saves compositor cycles */
@@ -409,7 +409,7 @@ ul { padding-left: 20px; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* TBD block on Invited Talk */
+/* TBD block (currently unused) */
 .tbd-block {
   padding: 56px 24px;
   text-align: center;
@@ -421,6 +421,18 @@ ul { padding-left: 20px; }
   font-weight: 700;
   margin-bottom: 6px;
 }
+
+/* Workshop program table on Home */
+.tz-pick { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tz-pick label { font-weight: 600; }
+.tz-pick input { font: inherit; padding: 5px 10px; flex: 1 1 280px; min-width: 0; max-width: 100%; border: 1px solid #c8c8cf; border-radius: 8px; }
+.tz-pick button { font: inherit; font-size: .9rem; padding: 5px 12px; border: 1px solid #c8c8cf; border-radius: 8px; background: #f6f6f8; cursor: pointer; }
+.tz-pick #tz-hint { flex-basis: 100%; color: var(--muted); font-size: .88rem; }
+.program { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.program th, .program td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e4e4e8; vertical-align: top; }
+.program th { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.program td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.program td:nth-child(2) { font-weight: 600; }
 
 /* Small muted note used in the Chicago tab's disclaimer card */
 .muted-note { color: var(--muted); font-size: .92rem; margin: 0; }

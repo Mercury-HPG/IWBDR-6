@@ -49,6 +49,8 @@
       .hero h1 { margin-bottom: 0; }
       .hero .banner-credit { bottom: 22px; }
     }
+    .dates-wrap li.past { color: #999; }
+    .mc-dot.past { background: #b5b5ba; }
     .mc-dot { display: inline-block; width: 19px; height: 19px; line-height: 19px; border-radius: 50%; background: var(--echo-theme); color: #fff; font-weight: 700; cursor: default; }
 
   </style>
@@ -168,8 +170,8 @@
       </svg>
     </div>
 
-    <!-- Invited Talk: quiet halo + TBD dots -->
-    <div class="layer" data-tab="invited">
+    <!-- Program: quiet halo + TBD dots -->
+    <div class="layer" data-tab="program">
       <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="g-inv" cx="50%" cy="42%" r="45%">
@@ -341,9 +343,9 @@
   <nav class="nav">
     <div class="container">
       <button class="tab active" data-tab="home">Home</button>
+      <button class="tab" data-tab="program">Program</button>
       <button class="tab" data-tab="cfp">Call for Papers</button>
       <button class="tab" data-tab="organization">Organization</button>
-      <button class="tab" data-tab="invited">Invited Talk</button>
       <button class="tab" data-tab="past">Past Events</button>
       <button class="tab" data-tab="chicago" data-hash="phoenix">Phoenix</button>
       <a class="cta"
@@ -391,19 +393,19 @@
         <h2>Important Dates</h2>
         <div class="dates-wrap">
           <ul>
-            <li>Full paper submission deadline: <b><del style="color:#c9171e; text-decoration-style: double;">October 30, 2026</del> November 6, 2026, 11:59 PM (AOE)</b> (Friday; extended)</li>
-            <li>Author notification: <b><del style="color:#c9171e; text-decoration-style: double;">November 13, 2026</del> November 17, 2026 (Tuesday)</b></li>
-            <li>Camera-ready deadline: <b>November 23, 2026 (Monday)</b></li>
-            <li>IWBDR-6 workshop: December 14–17, 2026 (the specific date is to be announced)</li>
+            <li class="past">Full paper submission deadline: <b><del style="color:#c9171e; text-decoration-style: double;">October 30, 2026</del> November 6, 2026, 11:59 PM (AOE)</b> (Friday; extended)</li>
+            <li class="past">Author notification: <b><del style="color:#c9171e; text-decoration-style: double;">November 13, 2026</del> November 17, 2026 (Tuesday)</b></li>
+            <li class="past">Camera-ready deadline: <b><del style="color:#c9171e; text-decoration-style: double;">November 23, 2026 (Monday)</del> November 26, 2026 (Thursday)</b></li>
+            <li>IWBDR-6 workshop: <b>Monday, December 14, 2026, 1:30–5:30 PM MST</b> (hybrid; Camelback A, Sheraton Phoenix Downtown)</li>
           </ul>
-          <table class="mini-cal" aria-label="November 2026 calendar; deadlines marked in red">
+          <table class="mini-cal" aria-label="November 2026 calendar; deadlines marked">
             <caption>November</caption>
             <thead><tr><th scope="col">S</th><th scope="col">M</th><th scope="col">T</th><th scope="col">W</th><th scope="col">T</th><th scope="col">F</th><th scope="col">S</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td><span class="mc-dot" title="Submission deadline">6</span></td><td>7</td></tr>
+              <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td><span class="mc-dot past" title="Submission deadline">6</span></td><td>7</td></tr>
               <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
-              <tr><td>15</td><td>16</td><td><span class="mc-dot" title="Author notification">17</span></td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
-              <tr><td>22</td><td><span class="mc-dot" title="Camera-ready">23</span></td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+              <tr><td>15</td><td>16</td><td><span class="mc-dot past" title="Author notification">17</span></td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+              <tr><td>22</td><td>23</td><td>24</td><td>25</td><td><span class="mc-dot past" title="Camera-ready">26</span></td><td>27</td><td>28</td></tr>
               <tr><td>29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
             </tbody>
           </table>
@@ -441,19 +443,19 @@
         <h3>Important Dates</h3>
         <div class="dates-wrap">
           <ul>
-            <li>Full paper submission deadline: <b><del style="color:#c9171e; text-decoration-style: double;">October 30, 2026</del> November 6, 2026, 11:59 PM (AOE)</b> (Friday; extended)</li>
-            <li>Author notification: <b><del style="color:#c9171e; text-decoration-style: double;">November 13, 2026</del> November 17, 2026 (Tuesday)</b></li>
-            <li>Camera-ready deadline: <b>November 23, 2026 (Monday)</b></li>
-            <li>IWBDR-6 workshop: December 14–17, 2026 (the specific date is to be announced)</li>
+            <li class="past">Full paper submission deadline: <b><del style="color:#c9171e; text-decoration-style: double;">October 30, 2026</del> November 6, 2026, 11:59 PM (AOE)</b> (Friday; extended)</li>
+            <li class="past">Author notification: <b><del style="color:#c9171e; text-decoration-style: double;">November 13, 2026</del> November 17, 2026 (Tuesday)</b></li>
+            <li class="past">Camera-ready deadline: <b><del style="color:#c9171e; text-decoration-style: double;">November 23, 2026 (Monday)</del> November 26, 2026 (Thursday)</b></li>
+            <li>IWBDR-6 workshop: <b>Monday, December 14, 2026, 1:30–5:30 PM MST</b> (hybrid; Camelback A, Sheraton Phoenix Downtown)</li>
           </ul>
-          <table class="mini-cal" aria-label="November 2026 calendar; deadlines marked in red">
+          <table class="mini-cal" aria-label="November 2026 calendar; deadlines marked">
             <caption>November</caption>
             <thead><tr><th scope="col">S</th><th scope="col">M</th><th scope="col">T</th><th scope="col">W</th><th scope="col">T</th><th scope="col">F</th><th scope="col">S</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td><span class="mc-dot" title="Submission deadline">6</span></td><td>7</td></tr>
+              <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td><span class="mc-dot past" title="Submission deadline">6</span></td><td>7</td></tr>
               <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
-              <tr><td>15</td><td>16</td><td><span class="mc-dot" title="Author notification">17</span></td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
-              <tr><td>22</td><td><span class="mc-dot" title="Camera-ready">23</span></td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+              <tr><td>15</td><td>16</td><td><span class="mc-dot past" title="Author notification">17</span></td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+              <tr><td>22</td><td>23</td><td>24</td><td>25</td><td><span class="mc-dot past" title="Camera-ready">26</span></td><td>27</td><td>28</td></tr>
               <tr><td>29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
             </tbody>
           </table>
@@ -533,16 +535,40 @@
       </div>
     </section>
 
-    <section class="tab-pane" data-tab="invited">
+    <section class="tab-pane" data-tab="program">
+      <div class="card" id="schedule">
+        <h2>Workshop Program</h2>
+        <p><b id="prog-when">Monday, December 14, 2026, 1:30–5:30 PM Mountain Standard Time (UTC−07:00)</b><br>
+          Camelback A, Sheraton Phoenix Downtown, 340 N. 3rd Street, Phoenix, AZ (hybrid)</p>
+        <p>The program below is tentative: the conference timetable is still a draft, and the session order and talk
+          slots will be updated once the accepted papers are scheduled.</p>
+        <p class="tz-pick"><label for="tz">Time zone</label>
+          <input id="tz" type="search" list="tz-list" autocomplete="off" spellcheck="false" placeholder="City, time zone or offset (e.g. Tokyo, UTC+8)">
+          <datalist id="tz-list"></datalist>
+          <button type="button" id="tz-reset">Reset to conference local (MST)</button>
+          <span id="tz-hint" role="status"></span></p>
+        <table class="program" aria-label="IWBDR-6 tentative program">
+          <thead><tr><th scope="col" id="prog-th">Time (Mountain Standard Time)</th><th scope="col">Session</th><th scope="col">Details</th></tr></thead>
+          <tbody>
+            <tr data-start="2026-12-14T13:30:00-07:00" data-end="2026-12-14T13:40:00-07:00"><td class="t">1:30–1:40 PM</td><td>Opening remarks</td><td></td></tr>
+            <tr data-start="2026-12-14T13:40:00-07:00" data-end="2026-12-14T14:25:00-07:00"><td class="t">1:40–2:25 PM</td><td>Keynote</td><td>Dr. Sheng Di, Computer Scientist, Argonne National Laboratory</td></tr>
+            <tr data-start="2026-12-14T14:25:00-07:00" data-end="2026-12-14T14:45:00-07:00"><td class="t">2:25–2:45 PM</td><td>Paper 1</td><td>Placeholder (title and authors TBD)</td></tr>
+            <tr data-start="2026-12-14T14:45:00-07:00" data-end="2026-12-14T15:05:00-07:00"><td class="t">2:45–3:05 PM</td><td>Paper 2</td><td>Placeholder (title and authors TBD)</td></tr>
+            <tr data-start="2026-12-14T15:05:00-07:00" data-end="2026-12-14T15:25:00-07:00"><td class="t">3:05–3:25 PM</td><td>Paper 3</td><td>Placeholder (title and authors TBD)</td></tr>
+            <tr data-start="2026-12-14T15:25:00-07:00" data-end="2026-12-14T15:45:00-07:00"><td class="t">3:25–3:45 PM</td><td>Paper 4</td><td>Placeholder (title and authors TBD)</td></tr>
+            <tr data-start="2026-12-14T15:45:00-07:00" data-end="2026-12-14T16:05:00-07:00"><td class="t">3:45–4:05 PM</td><td>Paper 5</td><td>Placeholder (title and authors TBD)</td></tr>
+            <tr data-start="2026-12-14T16:05:00-07:00" data-end="2026-12-14T16:25:00-07:00"><td class="t">4:05–4:25 PM</td><td>Paper 6</td><td>Placeholder (title and authors TBD)</td></tr>
+            <tr data-start="2026-12-14T16:25:00-07:00" data-end="2026-12-14T16:45:00-07:00"><td class="t">4:25–4:45 PM</td><td>Paper 7</td><td>Placeholder (title and authors TBD)</td></tr>
+            <tr data-start="2026-12-14T16:45:00-07:00" data-end="2026-12-14T17:05:00-07:00"><td class="t">4:45–5:05 PM</td><td>Paper 8</td><td>Placeholder (title and authors TBD)</td></tr>
+            <tr data-start="2026-12-14T17:05:00-07:00" data-end="2026-12-14T17:25:00-07:00"><td class="t">5:05–5:25 PM</td><td>Paper 9</td><td>Placeholder (title and authors TBD)</td></tr>
+            <tr data-start="2026-12-14T17:25:00-07:00" data-end="2026-12-14T17:30:00-07:00"><td class="t">5:25–5:30 PM</td><td>Closing remarks</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="card">
         <h2>Invited Keynote</h2>
-        <div class="tbd-block">
-          <div class="big">To be determined</div>
-          <p>It is an IWBDR convention to invite a distinguished keynote speaker at every edition, drawn from national
-            laboratories, leading research universities, and industry. For IWBDR-6 we will invite one distinguished
-            keynote speaker; the invitee is to be determined and will be confirmed ahead of the workshop. Check back
-            closer to <b>Dec. 14–17, 2026</b>.</p>
-        </div>
+        <p><b>Dr. Sheng Di</b>, Computer Scientist, Argonne National Laboratory<br>
+          1:40–2:25 PM Mountain Standard Time, Monday, December 14, 2026. Title and abstract to be announced.</p>
         <p>Past editions have featured keynote speakers including Dr. Bill Spotz (DOE/ASCR), Dr. Franck Cappello
           (Argonne National Laboratory), Dr. Feng Zhang (Renmin University), Dr. Benben Liu (LSCM), and Dr. Zhuoran Ji
           (Shandong University).</p>
@@ -696,7 +722,7 @@
         home: '#c9171e',
         cfp: '#009a00',
         organization: '#2b66d3',
-        invited: '#1a1a1a',
+        program: '#1a1a1a',
         past: '#7a5195',
         chicago: '#8b1e3f'
       };
@@ -769,6 +795,7 @@
       }
       function tabOfHash() {
         var h = location.hash.slice(1).toLowerCase();
+        if (h === 'invited') h = 'program';
         for (var i = 0; i < tabs.length; i++) {
           if (hashOf(tabs[i].dataset.tab) === h) return tabs[i].dataset.tab;
         }
@@ -1025,6 +1052,112 @@
     })();
   </script>
 
+
+  <script>
+  (function () {
+    var DEFAULT = 'America/Phoenix';
+    var input = document.getElementById('tz'), dl = document.getElementById('tz-list'), hint = document.getElementById('tz-hint');
+    var reset = document.getElementById('tz-reset'), rows = document.querySelectorAll('.program tbody tr');
+    var when = document.getElementById('prog-when'), th = document.getElementById('prog-th');
+    if (!input || !rows.length) return;
+    var first = new Date(rows[0].dataset.start), last = new Date(rows[rows.length - 1].dataset.end);
+    function isOff(tz) { return tz.indexOf('off:') === 0; }
+    function offLabel(min) {
+      var a = Math.abs(min);
+      return 'UTC' + (min < 0 ? '−' : '+') + String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0');
+    }
+    function part(d, tz, opt) {
+      if (isOff(tz)) {
+        d = new Date(d.getTime() + Number(tz.slice(4)) * 60000);
+        opt = Object.assign({}, opt); delete opt.timeZoneName; tz = 'UTC';
+      }
+      return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: tz }, opt)).format(d);
+    }
+    function longName(tz) {
+      return isOff(tz) ? offLabel(Number(tz.slice(4))) : part(first, tz, { timeZoneName: 'long' }).split(', ').pop();
+    }
+    function utcOffset(tz) {
+      if (isOff(tz)) return offLabel(Number(tz.slice(4)));
+      var o = part(first, tz, { timeZoneName: 'longOffset' }).split(', ').pop().replace('GMT', 'UTC').replace('-', '−');
+      return o === 'UTC' ? 'UTC+00:00' : o;
+    }
+    function labelOf(tz) {
+      if (tz === DEFAULT) return 'Phoenix, Arizona · Mountain Standard Time (UTC−07:00)';
+      if (isOff(tz)) return offLabel(Number(tz.slice(4))) + ' (custom offset)';
+      return tz.split('/').pop().replace(/_/g, ' ') + ' · ' + longName(tz) + ' (' + utcOffset(tz) + ')';
+    }
+    function parseTz(q) {
+      if (!q) return null;
+      q = q.replace(/^\s/, '+').trim();
+      var m = /^(?:utc|gmt)?\s*([+\-−])\s*(\d{1,2})(?::?(\d{2}))?$/i.exec(q);
+      if (m) {
+        var min = Number(m[2]) * 60 + Number(m[3] || 0);
+        if (m[1] !== '+') min = -min;
+        return min >= -720 && min <= 840 ? 'off:' + min : null;
+      }
+      if (/^(utc|gmt)$/i.test(q)) return 'UTC';
+      try { new Intl.DateTimeFormat('en-US', { timeZone: q }); return q; } catch (e) { return null; }
+    }
+    var ids = [];
+    try { ids = Intl.supportedValuesOf('timeZone'); } catch (e) {}
+    if (!ids.length) ids = ['America/Phoenix', 'America/Los_Angeles', 'America/Denver', 'America/Chicago', 'America/New_York', 'Europe/London', 'Europe/Paris', 'Asia/Kolkata', 'Asia/Shanghai', 'Asia/Tokyo', 'Australia/Sydney'];
+    if (ids.indexOf('UTC') < 0) ids.push('UTC');
+    var byLabel = {}, labels = [];
+    ids.forEach(function (id) { var l = labelOf(id); byLabel[l] = id; labels.push(l); });
+    var local = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (local && ids.indexOf(local) < 0) { var ll = labelOf(local); byLabel[ll] = local; labels.push(ll); }
+    labels.forEach(function (l) { var o = document.createElement('option'); o.value = l; dl.appendChild(o); });
+    function day(d, tz) { return part(d, tz, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+    function clock(d, tz) { return part(d, tz, { hour: 'numeric', minute: '2-digit' }).replace(/\s?(AM|PM)$/, ' $1'); }
+    function range(a, b, tz) {
+      var x = clock(a, tz), y = clock(b, tz);
+      return x.slice(-2) === y.slice(-2) ? x.slice(0, -3) + '–' + y : x + '–' + y;
+    }
+    var cur = DEFAULT;
+    function render() {
+      var tz = cur, hday = day(first, tz);
+      rows.forEach(function (r) {
+        var a = new Date(r.dataset.start), b = new Date(r.dataset.end), t = range(a, b, tz);
+        if (day(a, tz) !== hday) t = day(a, tz).split(',').slice(1, 2).join('').trim() + ', ' + t;
+        r.firstElementChild.textContent = t;
+      });
+      when.textContent = hday + ', ' + range(first, last, tz) + ' ' + longName(tz) + (isOff(tz) ? '' : ' (' + utcOffset(tz) + ')');
+      th.textContent = 'Time (' + longName(tz) + ')';
+    }
+    function syncUrl() {
+      try {
+        var u = new URL(location.href);
+        if (cur === DEFAULT) u.searchParams.delete('tz');
+        else u.searchParams.set('tz', isOff(cur) ? offLabel(Number(cur.slice(4))).replace('−', '-') : cur);
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      } catch (e) {}
+    }
+    function choose(tz, quiet) {
+      cur = tz; input.value = labelOf(tz); hint.textContent = ''; render();
+      if (!quiet) syncUrl();
+    }
+    function lookup(v) {
+      v = v.trim();
+      if (!v) return null;
+      if (byLabel[v]) return byLabel[v];
+      var p = parseTz(v);
+      if (p) return p;
+      var q = v.toLowerCase().replace(/_/g, ' '), hit = null;
+      for (var i = 0; i < labels.length; i++) { if (labels[i].toLowerCase().indexOf(q) >= 0) { hit = labels[i]; break; } }
+      return hit ? byLabel[hit] : null;
+    }
+    input.addEventListener('focus', function () { input.select(); });
+    input.addEventListener('change', function () {
+      var tz = lookup(input.value);
+      if (tz) choose(tz);
+      else { input.value = labelOf(cur); hint.textContent = 'Not found. Try a city, a time zone name, or an offset such as UTC+8.'; }
+    });
+    reset.addEventListener('click', function () { choose(DEFAULT); });
+    var want = null;
+    try { var sp = new URLSearchParams(location.search); want = parseTz(sp.get('tz') || sp.get('offset')); } catch (e) {}
+    choose(want || DEFAULT, true);
+  })();
+  </script>
 </body>
 
 </html>
