@@ -423,9 +423,9 @@ ul { padding-left: 20px; }
 }
 
 .card mark { background: #fff1a8; color: inherit; padding: 2px 6px; border-radius: 4px; }
-.program .pt { font-weight: 600; }
-.program .pa { color: var(--muted); font-size: .92rem; }
-.program .pf { color: var(--muted); font-size: .85rem; }
+.program .pline { display: flex; align-items: baseline; gap: 0 16px; }
+.program .pa { color: var(--text-color); font-size: .92rem; }
+.program .pf { color: var(--muted); font-size: .85rem; flex: 1 1 0; min-width: 0; text-align: right; }
 .program details { margin-top: 4px; }
 .program summary { cursor: pointer; color: var(--muted); font-size: .88rem; }
 .program details p { margin: 6px 0 2px; font-size: .9rem; line-height: 1.45; }
@@ -440,8 +440,9 @@ ul { padding-left: 20px; }
 .program { width: 100%; border-collapse: collapse; margin-top: 8px; }
 .program th, .program td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e4e4e8; vertical-align: top; }
 .program th { color: var(--muted); font-size: .85rem; font-weight: 600; }
-.program td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.program td:nth-child(2) { font-weight: 600; }
+.program td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+.program .pt { font-weight: 700; }
+.program .ps { font-size: .92rem; }
 
 /* Small muted note used in the Chicago tab's disclaimer card */
 .muted-note { color: var(--muted); font-size: .92rem; margin: 0; }
