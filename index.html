@@ -4,7 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      var t = 'system';
+      try { t = localStorage.getItem('iwbdr.theme') || 'system'; } catch (e) {}
+      var d = t === 'dark' || (t !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      var r = document.documentElement;
+      r.classList.toggle('dark', d);
+      r.style.colorScheme = d ? 'dark' : 'light';
+    })();
+  </script>
   <meta name="theme-color" content="#9c1217" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -31,7 +41,7 @@
       --chi-h1-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
       --chi-eyebrow-color: rgba(255, 255, 255, 0.9);
       --chi-eyebrow-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --hero-banner: url("assets/Phoenix_skyline.jpg");
+      --hero-banner: url("assets/Phoenix_skyline.webp");
     }
 
     .dates-wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: flex-start; }
@@ -317,7 +327,7 @@
        ============================================================ -->
   <div class="echo-chicago-bg" aria-hidden="true">
     <div class="echo-chicago-sky"></div>
-    <img class="echo-chicago-photo" src="assets/Phoenix_AZ_Downtown_from_airplane.jpg" alt="" />
+    <img class="echo-chicago-photo" src="assets/Phoenix_AZ_Downtown_from_airplane.jpg" srcset="assets/Phoenix_AZ_Downtown_from_airplane-1200.webp 1200w, assets/Phoenix_AZ_Downtown_from_airplane.jpg 1536w" sizes="100vw" alt="" decoding="sync" />
   </div>
 
   <!-- ============================================================
@@ -325,7 +335,7 @@
        ============================================================ -->
   <header class="hero">
     <div class="container">
-      <p class="eyebrow">Workshop • Dec. 14–17, 2026 • In conjunction with <a
+      <p class="eyebrow">Workshop • Dec. 14, 2026 • In conjunction with <a
           href="https://bigdataieee.org/BigData2026/" target="_blank" rel="noopener"
           style="color: inherit; text-decoration: underline;">IEEE BigData 2026</a>, Phoenix, Arizona, USA</p>
       <h1>IWBDR-6: The 6th International Workshop on Big Data Reduction</h1>
@@ -342,15 +352,22 @@
        ============================================================ -->
   <nav class="nav">
     <div class="container">
-      <button class="tab" data-tab="home">Home</button>
-      <button class="tab active" data-tab="program">Program</button>
-      <button class="tab" data-tab="cfp">Call for Papers</button>
-      <button class="tab" data-tab="organization">Organization</button>
-      <button class="tab" data-tab="past">Past Events</button>
-      <button class="tab" data-tab="chicago" data-hash="phoenix">Phoenix</button>
-      <a class="cta"
+      <div class="tabs">
+        <button class="tab" data-tab="home"><span class="hdr">Home</span></button>
+        <button class="tab active" data-tab="program"><span class="hdr">Program</span></button>
+        <button class="tab" data-tab="cfp"><span class="hdr">Call for Papers</span></button>
+        <button class="tab" data-tab="organization"><span class="hdr">Organization</span></button>
+        <button class="tab" data-tab="past"><span class="hdr">Past Events</span></button>
+        <button class="tab" data-tab="chicago" data-hash="phoenix"><span class="hdr">Phoenix</span></button>
+      </div>
+      <a class="cta muted"
         href="https://wi-lab.com/cyberchair/2026/bigdata26/scripts/submit.php?subarea=S58&amp;undisplay_detail=1&amp;wh=/cyberchair/2026/bigdata26/scripts/ws_submit.php"
-        id="submitBtn">Go to Submission</a>
+        id="submitBtn">Submission Portal</a>
+      <div class="theme-sw" id="themesw" role="group" aria-label="Color theme">
+        <button type="button" data-v="light">Light</button>
+        <button type="button" data-v="dark">Dark</button>
+        <button type="button" data-v="system">System</button>
+      </div>
     </div>
   </nav>
 
@@ -537,51 +554,42 @@
 
     <section class="tab-pane active" data-tab="program">
       <div class="card" id="schedule">
-        <h2>Workshop Program</h2>
+        <h2>Workshop Program (Hybrid)</h2>
         <ul>
           <li><b>Date and time:</b> <span id="prog-when">Monday, December 14, 2026, 1:30–5:30 PM Mountain Standard Time (UTC−07:00)</span></li>
-          <li><b>Location:</b> <b>Room Camelback A</b>, Sheraton Phoenix Downtown (340 N. 3rd Street, Phoenix, AZ).
-            <small class="note-small">The room is a draft allocation and may change.</small></li>
-          <li><b>Format:</b> on-site/online hybrid</li>
+          <li><b>Location:</b> <b>Room Camelback A (Level 2)</b>, Sheraton Phoenix Downtown (340 N. 3rd Street, Phoenix, AZ).</li>
+          <li><b>Online access (Zoom):</b> <span class="zoom-line"><span class="zoom-mark zh-l" aria-hidden="true">&raquo;</span><span class="zoom-tag"><a href="https://unomaha.zoom.us/j/96691727429" target="_blank" rel="noopener">https://unomaha.zoom.us/j/<wbr>96691727429</a></span><span class="zoom-mark zh-r" aria-hidden="true">&laquo;</span></span> (Meeting ID: <b>966 9172 7429</b>).<br>
+            <span class="muted-note">Passcode is provided to registered presenters and attendees by email.</span></li>
         </ul>
-        <p><mark>The program schedule is to be updated.</mark></p>
-        <p class="tz-pick"><label for="tz">Time zone</label>
+        <p class="tz-pick"><label for="tz"><span class="hdr">Specify time zone:</span></label>
           <input id="tz" type="search" list="tz-list" autocomplete="off" spellcheck="false" placeholder="City, time zone or offset (e.g. Tokyo, UTC+8)">
           <datalist id="tz-list"></datalist>
           <button type="button" id="tz-reset">Reset to conference local (MST)</button>
           <span id="tz-hint" role="status"></span></p>
         <table class="program" aria-label="IWBDR-6 draft program">
-          <thead><tr><th scope="col" id="prog-th">Time (Mountain Standard Time)</th><th scope="col" colspan="2">Session</th></tr></thead>
           <tbody>
-            <tr data-start="2026-12-14T13:30:00-07:00" data-end="2026-12-14T13:40:00-07:00"><td class="t">1:30–1:40 PM</td><td colspan="2"><b>Opening remarks</b></td></tr>
-            <tr data-start="2026-12-14T13:40:00-07:00" data-end="2026-12-14T14:40:00-07:00"><td class="t">1:40–2:40 PM</td><td>Keynote</td><td><span class="pt">Error-Bounded Lossy Compression with SZ for Scientific Data and AI Workloads</span><br>Dr. Sheng Di, Computer Scientist, Argonne National Laboratory</td></tr>
-            <tr data-start="2026-12-14T14:40:00-07:00" data-end="2026-12-14T15:00:00-07:00"><td class="t">2:40–3:00 PM</td><td class="ps">Paper&nbsp;1:<br>Short</td><td><span class="pt">Codec-Agnostic Exact Conservation in Lossy Scientific Data Compression</span><div class="pline"><span class="pa">Author(s): Alika Parks and Martin Burtscher</span><span class="pf">Multi-institution, United States (Independent, Texas)</span></div>
+            <tr data-start="2026-12-14T13:30:00-07:00" data-end="2026-12-14T13:40:00-07:00"><td class="t"><span class="tt">1:30–1:40 PM</span></td><td><b>Opening remarks</b></td></tr>
+            <tr data-start="2026-12-14T13:40:00-07:00" data-end="2026-12-14T14:40:00-07:00"><td class="t"><span class="tt">1:40–2:40 PM</span><span class="ps">Keynote</span></td><td><span class="pt">Error-Bounded Lossy Compression with SZ for Scientific Data and AI Training and Inference</span><div class="pline"><span class="pa">Speaker: Dr. Sheng Di</span><span class="pf">Computer Scientist, Argonne National Laboratory</span></div>
+              <p>Past editions have featured keynote speakers including Dr. Bill Spotz (DOE/ASCR; <a href="https://iwbdr.github.io/iwbdr20/" target="_blank" rel="noopener">IWBDR-1</a>), Dr. Franck Cappello (Argonne National Laboratory; <a href="https://iwbdr.github.io/iwbdr21/" target="_blank" rel="noopener">IWBDR-2</a>), Dr. Feng Zhang (Renmin University; <a href="https://iwbdr.github.io/iwbdr22/" target="_blank" rel="noopener">IWBDR-3</a>), Dr. Benben Liu (LSCM; <a href="https://apecs-lab.github.io/iwbdr25/" target="_blank" rel="noopener">IWBDR-5</a>), and Dr. Zhuoran Ji (Shandong University; <a href="https://apecs-lab.github.io/iwbdr25/" target="_blank" rel="noopener">IWBDR-5</a>).</p></td></tr>
+            <tr data-start="2026-12-14T14:40:00-07:00" data-end="2026-12-14T15:00:00-07:00"><td class="t"><span class="tt">2:40–3:00 PM</span><span class="ps"><b>Paper-1</b>: Short</span></td><td><span class="pt">Codec-Agnostic Exact Conservation in Lossy Scientific Data Compression</span><div class="pline"><span class="pa">Author(s): Alika Parks and Martin Burtscher</span><span class="pf">Multi-institution, United States (Independent, Texas)</span></div>
               <details><summary>Abstract</summary><p>Many lossy data compressors guarantee a point-wise error bound but not the conservation of integrated physical invariants like total mass, energy, or momentum. Downstream analysis that relies on such invariants is, therefore, impacted by the reconstruction drift, which tends to grow with the compression ratio. We present a codec-agnostic, closed-form correction layer that restores user-selected integral invariants exactly without modifying the codec or its point-wise error-bound guarantee. For mass and energy, the correction is a decoupled affine map (an offset that fixes the mean and a scaling factor about the mean that fixes the variance), which is exact and always well posed. On three single-precision SDRBench datasets (CESM, ISABEL, and NYX), our approach reduces mass and energy drift from as much as 3x10^-3 to below 10^-7 at compression ratios above 1000x with the codec's point-wise bound preserved. The only cost is 2 stored scalars per field and a small tightening of the error bound, resulting in a 3-15% decrease in compression ratio for SZ3 and PFPL and usually none for ZFP and SLEEK. When using our layer with SLEEK to conserve mass and energy, the compression throughput is about 350 GB/s and the decompression throughput about 190 GB/s on an RTX 4090 GPU.</p></details></td></tr>
-            <tr data-start="2026-12-14T15:00:00-07:00" data-end="2026-12-14T15:20:00-07:00"><td class="t">3:00–3:20 PM</td><td class="ps">Paper&nbsp;2:<br>Regular</td><td><span class="pt">EdgeMemo: A Lightweight Goal-Driven Agent for Sensor History Retention</span><div class="pline"><span class="pa">Author(s): Ruimin Guan and Yihan Xu</span><span class="pf">Portland State University, United States</span></div>
+            <tr data-start="2026-12-14T15:00:00-07:00" data-end="2026-12-14T15:20:00-07:00"><td class="t"><span class="tt">3:00–3:20 PM</span><span class="ps"><b>Paper-2</b>: Regular</span></td><td><span class="pt">EdgeMemo: A Lightweight Goal-Driven Agent for Sensor History Retention</span><div class="pline"><span class="pa">Author(s): Ruimin Guan and Yihan Xu</span><span class="pf">Portland State University, United States</span></div>
               <details><summary>Abstract</summary><p>Edge devices retain sensor histories under tight memory limits, while applications assign different priorities and accuracy targets to their streams. We present EdgeMemo, a lightweight goal-driven agent that observes reconstruction error, adjusts stream retention costs, and executes those decisions through a byte-aware history store. Its bounded feedback state uses 16 historical probes per stream; a capacity guard separates forced reclamation from discretionary feedback. A no-heap C core, C++ facade, and Python binding share the same decision logic and checkpoint state. In 24 paired synthetic validation conditions, feedback reduces mean target-excess error by 4.57% against a goal-aware no-feedback control, with six wins, seventeen ties, and one regression. Eighteen PAMAP2 replays meet the selected targets for all three policies. Separate backend experiments isolate early sealing and compare retained-history quality with streaming approximation controls. Cortex-M4 and ESP32-C3 emulators exercise goal changes, contraction, and recovery. The results establish a compact executable agent and characterize where its feedback provides benefit.</p></details></td></tr>
-            <tr data-start="2026-12-14T15:20:00-07:00" data-end="2026-12-14T15:40:00-07:00"><td class="t">3:20–3:40 PM</td><td class="ps">Paper&nbsp;3:<br>Short</td><td><span class="pt">A Unified Experimental Comparative Evaluation of Vector-based Quantization Methods for Large Language Models</span><div class="pline"><span class="pa">Author(s): Kun Qian and Yu Zhuang</span><span class="pf">Texas Tech University, United States</span></div>
+            <tr data-start="2026-12-14T15:20:00-07:00" data-end="2026-12-14T15:40:00-07:00"><td class="t"><span class="tt">3:20–3:40 PM</span><span class="ps"><b>Paper-3</b>: Short</span></td><td><span class="pt">A Unified Experimental Comparative Evaluation of Vector-based Quantization Methods for Large Language Models</span><div class="pline"><span class="pa">Author(s): Kun Qian and Yu Zhuang</span><span class="pf">Texas Tech University, United States</span></div>
               <details><summary>Abstract</summary><p>Low-bit weight quantization has become an important technique for reducing the storage and memory requirements of large language models (LLMs) while preserving model quality. Among existing approaches, vector-based quantization offers greater representational flexibility and improved model quality preservation at low bit widths. However, each of the existing methods was evaluated comparatively with earlier-published methods under an experimental setting that was not always the same as the settings under which other methods were evaluated, limiting a systematic understanding of their relative performance. In this paper, we present an evaluation of representative state-of-the-art vector-based weight quantization methods under the same experimental setting. In addition to using the same computing system, with the standardization of model checkpoints, target bit widths, testing datasets, and perplexity evaluation protocols, we establish a consistent basis for assessing their performance. The results highlight key performance differences among vector-based quantization methods and reveal their relative strengths and limitations at low bit widths.</p></details></td></tr>
-            <tr data-start="2026-12-14T15:40:00-07:00" data-end="2026-12-14T16:00:00-07:00"><td class="t">3:40–4:00 PM</td><td class="ps">Paper&nbsp;4:<br>Regular</td><td><span class="pt">Certified Rescore Windows From Error-Bounded 8-Bit Quantization for Exact Embedding Search on a GPU</span><div class="pline"><span class="pa">Author(s): Tiran Dagan, William Eiers, and Xiaodong Yu</span><span class="pf">Stevens Institute of Technology, United States</span></div>
+            <tr data-start="2026-12-14T15:40:00-07:00" data-end="2026-12-14T16:00:00-07:00"><td class="t"><span class="tt">3:40–4:00 PM</span><span class="ps"><b>Paper-4</b>: Regular</span></td><td><span class="pt">Certified Rescore Windows From Error-Bounded 8-Bit Quantization for Exact Embedding Search on a GPU</span><div class="pline"><span class="pa">Author(s): Tiran Dagan, William Eiers, and Xiaodong Yu</span><span class="pf">Stevens Institute of Technology, United States</span></div>
               <details><summary>Abstract</summary><p>Graph indexes trade exactness for speed in retrieval-augmented generation (RAG). We built an exact query for a graphics processing unit (GPU) on error-bounded data reduction: eight-bit quantization cuts the bytes scanned fourfold and bounds each coarse score's error deterministically, so the rows rescored exactly provably contain the true top ten. On one million real text embeddings, with the codes in GPU memory, the query returned the exact top ten for 1,000 of 1,000 queries in a median of 1.47 ms, 14 times faster than an exact 8-bit scan on 16 CPU threads. A FAISS hierarchical navigable small world (HNSW) graph at pgvector's defaults, timed on one CPU core, got at least 20.3% of the queries wrong at every setting faster than ours, and its most accurate setting still missed on 1.8% at 16.4 times our time. Re-ranking cannot recover neighbors an index never visits, so a graph index cannot guarantee the exact top ten. The takeaway for RAG is that, with 8-bit codes on a GPU, its retrieval step can return the exact top ten for every query, with no misses, faster than the index can approach that accuracy.</p></details></td></tr>
-            <tr data-start="2026-12-14T16:00:00-07:00" data-end="2026-12-14T16:20:00-07:00"><td class="t">4:00–4:20 PM</td><td class="ps">Paper&nbsp;5:<br>Regular</td><td><span class="pt">Characterizing Impact of Data Corruption on SZ3 Compressed Files: A Field-Level Study and Insights</span><div class="pline"><span class="pa">Author(s): Milan Shrestha, Jiannan Tian, and Daoce Wang</span><span class="pf">Multi-institution, United States (Nebraska, Michigan)</span></div>
+            <tr data-start="2026-12-14T16:00:00-07:00" data-end="2026-12-14T16:20:00-07:00"><td class="t"><span class="tt">4:00–4:20 PM</span><span class="ps"><b>Paper-5</b>: Regular</span></td><td><span class="pt">Characterizing Impact of Data Corruption on SZ3 Compressed Files: A Field-Level Study and Insights</span><div class="pline"><span class="pa">Author(s): Milan Shrestha, Jiannan Tian, and Daoce Wang</span><span class="pf">Multi-institution, United States (Nebraska, Michigan)</span></div>
               <details><summary>Abstract</summary><p>Error-bounded lossy compressors such as SZ3 guarantee bounded reconstruction error only if the compressed file is read back intact. This paper presents a systematic characterization of how SZ3 responds to corruption of its compressed files. We inject bit flips into every field of SZ3 files, from the header and configuration section down to the block-level fields of the Zstandard (zstd) payload, decompress each file with an unmodified SZ3, and analyze the outcomes field by field on the NYX cosmology dataset. Our characterization yields three insights. First, SZ3 validates only a handful of fields and ignores zstd's error reports, so whether a fault is caught is largely accidental. Second, silent corruption concentrates in the payload data and a few size fields, and its extent is set by the part of SZ3's internal data that a fault damages first. Third, the most damaging faults are not the hardest to detect: bitstream faults can corrupt 76 percent of the values but are revealed by simple domain checks, whereas faults in the unpredictable values and the uncompressed size cause errors thousands of times the bound that escape both the peak signal-to-noise ratio and such checks. These parts occupy about 0.06 percent of the data, making them the most valuable to protect, and we show that lightweight checks would detect most faults.</p></details></td></tr>
-            <tr data-start="2026-12-14T16:20:00-07:00" data-end="2026-12-14T16:40:00-07:00"><td class="t">4:20–4:40 PM</td><td class="ps">Paper&nbsp;6:<br>Regular</td><td><span class="pt">Accuracy-Performance Tradeoffs of Reduced-Precision Direct N-Body Kernels on CPUs and GPUs</span><div class="pline"><span class="pa">Author(s): Tenicka Norwood, Michael Flanders, and Naw Safrin Sattar</span><span class="pf">Meharry Medical College, United States</span></div>
+            <tr data-start="2026-12-14T16:20:00-07:00" data-end="2026-12-14T16:40:00-07:00"><td class="t"><span class="tt">4:20–4:40 PM</span><span class="ps"><b>Paper-6</b>: Regular</span></td><td><span class="pt">Accuracy-Performance Tradeoffs of Reduced-Precision Direct N-Body Kernels on CPUs and GPUs</span><div class="pline"><span class="pa">Author(s): Tenicka Norwood, Michael Flanders, and Naw Safrin Sattar</span><span class="pf">Meharry Medical College, United States</span></div>
               <details><summary>Abstract</summary><p>Direct-summation gravitational N-body kernels provide explicit pairwise forces but incur quadratic work and long reductions that amplify low-precision rounding. Prior mixed-precision studies do not isolate how operand format, accumulator width, and reduction topology jointly determine force accuracy and native CPU/GPU performance. We address this gap with AVX-512 and H100 FP16/BF16 kernels, paired GPU paths, and controlled rounding and selective-precision studies against native FP64. Across both architectures, reduced precision raises throughput, but its accuracy cost depends on accumulation structure and effective partial-sum length rather than format alone. On H100, paired FP16 with FP32 accumulation delivers 2.28× FP64 throughput at approximately 2 × 10−3 relative force error; native FP32 is the only reduced-precision H100 path that meets our literature-anchored global-L2 force screen. Reduced-precision particle kernels should therefore be reported as complete arithmetic mappings that connect operands, accumulators, reduction topology, performance, board energy, and error.</p></details></td></tr>
-            <tr data-start="2026-12-14T16:40:00-07:00" data-end="2026-12-14T17:00:00-07:00"><td class="t">4:40–5:00 PM</td><td class="ps">Paper&nbsp;7:<br>Regular</td><td><span class="pt">What to Retain in Learned Routing: Representation, Consumer Precision, and GPU Execution</span><div class="pline"><span class="pa">Author(s): Lin Chou and Sheng-Min Chiu</span><span class="pf">National Sun Yat-sen University, Taiwan</span></div>
+            <tr data-start="2026-12-14T16:40:00-07:00" data-end="2026-12-14T17:00:00-07:00"><td class="t"><span class="tt">4:40–5:00 PM</span><span class="ps"><b>Paper-7</b>: Regular</span></td><td><span class="pt">What to Retain in Learned Routing: Representation, Consumer Precision, and GPU Execution</span><div class="pline"><span class="pa">Author(s): Lin Chou and Sheng-Min Chiu</span><span class="pf">National Sun Yat-sen University, Taiwan</span></div>
               <details><summary>Abstract</summary><p>Learned routing lets neural operators exchange information across million-point geometries through a few latent slices. Each layer uses one routing distribution twice, to aggregate points into slice tokens and to deslice them back, and keeping it between uses can dominate memory. Prior work reduces this state with tiling, caching, and projected features, but its speedups couple the retained object, cache coverage, and kernels, and leave the precision each use tolerates uncharacterized. We study these effects with controlled comparisons on fixed trained checkpoints, matching engineering and memory budgets across complete paths and quantizing one use at a time. For Transolver-3 on car aerodynamics, the FlashSlice-based projected path cut complete-forward latency by 72.69% and 78.54% relative to the Direct FP8 path under 8 and 4 GiB caps on an RTX 5080, although their routing implementations also differ. Separately, an identical-value H100 control showed that one-byte storage reduced latency mainly by keeping more points cached. With the tested UINT8 codec, quantizing aggregation raised physical target error more than quantizing deslice on volume aerodynamics and in every checkpoint of a structural drop test, with widely varying size. A first-order analysis suggests a possible mechanism, as aggregation perturbations reach shared slice tokens while deslice perturbations act pointwise within a layer. This target-error ordering reversed on surface pressure, and worst-unit field-error increases far exceeded averages. Retained state should therefore be judged by its cache coverage and complete-path cost, and routing precision validated per task, metric, and field rather than by consumer alone.</p></details></td></tr>
-            <tr data-start="2026-12-14T17:00:00-07:00" data-end="2026-12-14T17:20:00-07:00"><td class="t">5:00–5:20 PM</td><td class="ps">Paper&nbsp;8:<br>Regular</td><td><span class="pt">SkipZFP: Metadata-guided Block-level Query Processing for Cloud-native Scientific Arrays</span><div class="pline"><span class="pa">Author(s): Kai-Hsiang Hung and Yun-Chih Chen</span><span class="pf">National Tsing Hua University, Taiwan</span></div>
+            <tr data-start="2026-12-14T17:00:00-07:00" data-end="2026-12-14T17:20:00-07:00"><td class="t"><span class="tt">5:00–5:20 PM</span><span class="ps"><b>Paper-8</b>: Regular</span></td><td><span class="pt">SkipZFP: Metadata-guided Block-level Query Processing for Cloud-native Scientific Arrays</span><div class="pline"><span class="pa">Author(s): Kai-Hsiang Hung and Yun-Chih Chen</span><span class="pf">National Tsing Hua University, Taiwan</span></div>
               <details><summary>Abstract</summary><p>Scientific array datasets are increasingly stored in cloud-native formats on object storage systems. Chunk-based compression reduces storage costs, but chunk-level retrieval and decompression make sparse and selective queries inefficient. We present SkipZFP, a prototype Zarr v3 codec for block-level access and metadata-guided queries over compressed scientific arrays. SkipZFP uses fixed-rate ZFP compression for block-level access: every block has the same compressed size, so its byte offset can be computed directly from its index without a separate offset index. Compact per-block minimum and maximum metadata, widened by the measured reconstruction error, identify blocks that can be skipped, counted without reading their payloads, or decoded to evaluate a query. For counts, only the ambiguous blocks need to be decoded. SkipZFP fetches these blocks through coalesced byte-range reads, which may also include intervening bytes. Its vectorized decoder produces output bit-identical to libzfp and achieves 3.5-3.7x libzfp's single-core decode-and-count throughput. We evaluate SkipZFP on Google Cloud Storage using ten years of ERA5 temperature and wind-speed data, ten years of CMIP6 precipitation data, and a Basilisk turbulence simulation. For threshold-count queries with 1-50% selectivity, SkipZFP runs 1.20-2.15x faster than the fastest zone-map or sharded baseline that achieves at least the same counting accuracy, mainly because of block pruning and coalesced reads. Count errors remain below 0.01% on ERA5 and turbulence data and reach 3.4% on precipitation, where many values lie close to the threshold. These results show that fixed-rate compression and lightweight metadata support efficient, fine-grained queries over cloud-native scientific arrays.</p></details></td></tr>
-            <tr data-start="2026-12-14T17:20:00-07:00" data-end="2026-12-14T17:30:00-07:00"><td class="t">5:20–5:30 PM</td><td colspan="2"><b>Closing remarks</b></td></tr>
+            <tr data-start="2026-12-14T17:20:00-07:00" data-end="2026-12-14T17:30:00-07:00"><td class="t"><span class="tt">5:20–5:30 PM</span></td><td><b>Closing remarks</b></td></tr>
           </tbody>
         </table>
-      </div>
-      <div class="card">
-        <h2>Invited Keynote</h2>
-        <p><b>Dr. Sheng Di</b>, Computer Scientist, Argonne National Laboratory<br>
-          1:40–2:40 PM Mountain Standard Time, Monday, December 14, 2026. Title: <b>Error-Bounded Lossy Compression with SZ for Scientific Data and AI Workloads</b>. Abstract to be announced.</p>
-        <p>Past editions have featured keynote speakers including Dr. Bill Spotz (DOE/ASCR), Dr. Franck Cappello
-          (Argonne National Laboratory), Dr. Feng Zhang (Renmin University), Dr. Benben Liu (LSCM), and Dr. Zhuoran Ji
-          (Shandong University).</p>
       </div>
     </section>
 
@@ -704,6 +712,12 @@
           href="https://commons.wikimedia.org/wiki/File:Phoenix_AZ_Downtown_from_airplane.jpg" target="_blank"
           rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank"
           rel="noopener">CC BY-SA 3.0</a></p>
+      <p class="photo-credit hv">Row photos (cropped), via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>:
+        <a href="https://commons.wikimedia.org/wiki/File:Horseshoe_Bend_2022.jpg" target="_blank" rel="noopener">Horseshoe Bend</a> by Gzzz (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>);
+        <a href="https://commons.wikimedia.org/wiki/File:Phoenix_AZ_Downtown_from_airplane.jpg" target="_blank" rel="noopener">Aerial view of Phoenix</a> by Melikamp (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>);
+        <a href="https://commons.wikimedia.org/wiki/File:The_PEFO_Tepees.jpg" target="_blank" rel="noopener">The PEFO Tepees</a> by Finetooth (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>);
+        <a href="https://commons.wikimedia.org/wiki/File:Downtown_Phoenix_Skyline_Lights.jpg" target="_blank" rel="noopener">Downtown Phoenix Skyline Lights</a> by Alan Stark (<a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a>);
+        <a href="https://commons.wikimedia.org/wiki/File:Sabino_Canyon,_Tucson,_Arizona,_United_States_8.jpg" target="_blank" rel="noopener">Sabino Canyon</a> by Vagabondah (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>).</p>
     </div>
   </footer>
 
@@ -732,10 +746,22 @@
         home: '#c9171e',
         cfp: '#009a00',
         organization: '#2b66d3',
-        program: '#1a1a1a',
+        program: '#8b1e3f',
         past: '#7a5195',
         chicago: '#8b1e3f'
       };
+      var THEMES_DARK = {
+        home: '#ff6168',
+        cfp: '#4ddb66',
+        organization: '#7ba5ff',
+        program: '#e8809c',
+        past: '#c39be0',
+        chicago: '#e8809c'
+      };
+      function tabColor(id) {
+        var m = document.documentElement.classList.contains('dark') ? THEMES_DARK : THEMES;
+        return m[id] || '#8b1e3f';
+      }
 
       var tabs = document.querySelectorAll('.nav .tab');
       var panes = document.querySelectorAll('.tab-pane');
@@ -774,14 +800,24 @@
         themeMeta.setAttribute('content', chromeColor(hex || '#8b1e3f'));
       }
 
+      document.addEventListener('iwbdr-theme', function () {
+        var a = document.querySelector('.nav .tab.active');
+        if (a) root.style.setProperty('--echo-theme', tabColor(a.dataset.tab));
+      });
+
       function setTab(id) {
-        root.style.setProperty('--echo-theme', THEMES[id] || '#8b1e3f');
+        root.style.setProperty('--echo-theme', tabColor(id));
         setThemeColor(THEMES[id]);
         document.body.classList.toggle('chicago-active', id === 'chicago');
+        document.body.setAttribute('data-tab', id);
         try { localStorage.setItem('echoTab', id); } catch (e) { }
         tabs.forEach(function (t) {
           t.classList.toggle('active', t.dataset.tab === id);
         });
+        var main = document.querySelector('main.container');
+        var oldH = main.getBoundingClientRect().height;
+        main.classList.remove('swapping');
+        main.style.height = '';
         panes.forEach(function (p) {
           // Re-trigger fade-in animation
           if (p.dataset.tab === id) {
@@ -793,6 +829,15 @@
             p.classList.remove('active');
           }
         });
+        var newH = main.getBoundingClientRect().height;
+        if (oldH && Math.abs(oldH - newH) > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          main.style.height = oldH + 'px';
+          void main.offsetWidth;
+          main.classList.add('swapping');
+          main.style.height = newH + 'px';
+          clearTimeout(main._swapT);
+          main._swapT = setTimeout(function () { main.classList.remove('swapping'); main.style.height = ''; }, 380);
+        }
         layers.forEach(function (l) {
           l.classList.toggle('active', l.dataset.tab === id);
         });
@@ -1069,7 +1114,7 @@
     var DEFAULT = 'America/Phoenix';
     var input = document.getElementById('tz'), dl = document.getElementById('tz-list'), hint = document.getElementById('tz-hint');
     var reset = document.getElementById('tz-reset'), rows = document.querySelectorAll('.program tbody tr');
-    var when = document.getElementById('prog-when'), th = document.getElementById('prog-th');
+    var when = document.getElementById('prog-when');
     if (!input || !rows.length) return;
     var first = new Date(rows[0].dataset.start), last = new Date(rows[rows.length - 1].dataset.end);
     function isOff(tz) { return tz.indexOf('off:') === 0; }
@@ -1130,10 +1175,9 @@
       rows.forEach(function (r) {
         var a = new Date(r.dataset.start), b = new Date(r.dataset.end), t = range(a, b, tz);
         if (day(a, tz) !== hday) t = day(a, tz).split(',').slice(1, 2).join('').trim() + ', ' + t;
-        r.firstElementChild.textContent = t;
+        r.querySelector('.tt').textContent = t;
       });
       when.textContent = hday + ', ' + range(first, last, tz) + ' ' + longName(tz) + (isOff(tz) ? '' : ' (' + utcOffset(tz) + ')');
-      th.textContent = 'Time (' + longName(tz) + ')';
     }
     function syncUrl() {
       try {
@@ -1168,6 +1212,30 @@
     try { var sp = new URLSearchParams(location.search); want = parseTz(sp.get('tz') || sp.get('offset')); } catch (e) {}
     choose(want || DEFAULT, true);
   })();
+  </script>
+
+  <script>
+    (function () {
+      var root = document.documentElement, sw = document.getElementById('themesw');
+      var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+      function get() { try { var t = localStorage.getItem('iwbdr.theme'); return t === 'light' || t === 'dark' ? t : 'system'; } catch (e) { return 'system'; } }
+      function apply() {
+        var t = get(), dark = t === 'dark' || (t === 'system' && !!mq && mq.matches);
+        root.classList.toggle('dark', dark);
+        root.style.colorScheme = dark ? 'dark' : 'light';
+        sw.querySelectorAll('button').forEach(function (b) {
+          var on = b.dataset.v === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+        });
+        document.dispatchEvent(new Event('iwbdr-theme'));
+      }
+      sw.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        try { localStorage.setItem('iwbdr.theme', b.dataset.v); } catch (x) {}
+        apply();
+      });
+      if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (get() === 'system') apply(); });
+      apply();
+    })();
   </script>
 </body>
 
